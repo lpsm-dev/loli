@@ -99,6 +99,10 @@ https://user-images.githubusercontent.com/58797390/192595643-a27003a5-d0ba-4abf-
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+# Desenvolvimento
+
+Instale Task, Lefthook, Gitleaks, Go e actionlint. Execute `task hooks` uma vez por clone. Antes do commit, `task staged` verifica espaços em branco e segredos nas alterações preparadas. Antes do push, `task check` executa as verificações do projeto.
+
 # Referências
 
 Links relevantes para essa documentação:
