@@ -103,6 +103,8 @@ https://user-images.githubusercontent.com/58797390/192595643-a27003a5-d0ba-4abf-
 
 Instale Task, Lefthook, Gitleaks, Go e actionlint. Execute `task hooks` uma vez por clone. Antes do commit, `task staged` verifica espaços em branco e segredos nas alterações preparadas. Antes do push, `task check` executa as verificações do projeto.
 
+Instale também Python 3, yamllint e o CLI do Commitizen (`uv tool install commitizen==4.2.1`). Ao migrar, guarde uma cópia dos hooks personalizados e desative o antigo `commit-msg` antes de executar `task hooks`. O Lefthook valida arquivos JSON e YAML preparados para o commit, a mensagem do commit e as mensagens à frente de `origin/main` antes do push. Atualize a referência com `git fetch origin main`.
+
 # Referências
 
 Links relevantes para essa documentação:
