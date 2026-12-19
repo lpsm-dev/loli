@@ -11,7 +11,7 @@ import (
 func Debug(args ...interface{}) {
 	logger.Debug(
 		au.BrightCyan(
-			emoji.Sprintf("🆗  " + fmt.Sprintf("%v", args...)),
+			emoji.Sprint("🆗  " + fmt.Sprintf("%v", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -30,7 +30,7 @@ func Debugf(format string, args ...interface{}) {
 func Debugln(args ...interface{}) {
 	logger.Debugln(
 		au.BrightCyan(
-			emoji.Sprintf("🆗  " + fmt.Sprintf("%v\n", args...)),
+			emoji.Sprint("🆗  " + fmt.Sprintf("%v\n", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -39,7 +39,7 @@ func Debugln(args ...interface{}) {
 func Info(args ...interface{}) {
 	logger.Info(
 		au.Green(
-			emoji.Sprintf("✅  " + fmt.Sprintf("%v", args...)),
+			emoji.Sprint("✅  " + fmt.Sprintf("%v", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -58,7 +58,7 @@ func Infof(format string, args ...interface{}) {
 func Infoln(args ...interface{}) {
 	logger.Infoln(
 		au.Green(
-			emoji.Sprintf("✅  " + fmt.Sprintf("%v\n", args...)),
+			emoji.Sprint("✅  " + fmt.Sprintf("%v\n", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -67,7 +67,7 @@ func Infoln(args ...interface{}) {
 func Warn(args ...interface{}) {
 	logger.Warn(
 		au.BrightYellow(
-			emoji.Sprintf("😲  " + fmt.Sprintf("%v", args...)),
+			emoji.Sprint("😲  " + fmt.Sprintf("%v", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -86,7 +86,7 @@ func Warnf(format string, args ...interface{}) {
 func Warnln(args ...interface{}) {
 	logger.Warnln(
 		au.BrightYellow(
-			emoji.Sprintf("😲  " + fmt.Sprintf("%v\n", args...)),
+			emoji.Sprint("😲  " + fmt.Sprintf("%v\n", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -95,7 +95,7 @@ func Warnln(args ...interface{}) {
 func Error(args ...interface{}) {
 	logger.Error(
 		au.BrightRed(
-			emoji.Sprintf("😡  " + fmt.Sprintf("%v", args...)),
+			emoji.Sprint("😡  " + fmt.Sprintf("%v", args...)),
 		))
 }
 
@@ -113,7 +113,7 @@ func Errorf(format string, args ...interface{}) {
 func Errorln(args ...interface{}) {
 	logger.Errorln(
 		au.BrightRed(
-			emoji.Sprintf("😡  " + fmt.Sprintf("%v\n", args...)),
+			emoji.Sprint("😡  " + fmt.Sprintf("%v\n", args...)),
 		).Bold().Underline(),
 	)
 }
@@ -122,7 +122,7 @@ func Errorln(args ...interface{}) {
 func Fatal(args ...interface{}) {
 	logger.Fatal(
 		au.BrightRed(
-			emoji.Sprintf("🤬  " + fmt.Sprintf("%v", args...)),
+			emoji.Sprint("🤬  " + fmt.Sprintf("%v", args...)),
 		))
 }
 
@@ -140,7 +140,7 @@ func Fatalf(format string, args ...interface{}) {
 func Fatalln(args ...interface{}) {
 	logger.Fatalln(
 		au.BrightRed(
-			emoji.Sprintf("🤬  " + fmt.Sprintf("%v\n", args...)),
+			emoji.Sprint("🤬  " + fmt.Sprintf("%v\n", args...)),
 		).Bold().Underline(),
 	)
 }

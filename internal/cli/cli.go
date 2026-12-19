@@ -147,7 +147,7 @@ func (c *CLI) fetchLatestRelease() error {
 		for k, v := range resp.Header {
 			msg += fmt.Sprintf("\n  %s:\n    %s", k, v)
 		}
-		return fmt.Errorf(msg)
+		return fmt.Errorf("%s", msg)
 	}
 
 	var rel Release
