@@ -97,15 +97,15 @@ func CreateLogFile(logdir, logfile string) string {
 func AnimeSimilarity(similarity string) string {
 	if similarity > "0.89" {
 		return fmt.Sprintf("😃 "+"%s", au.Green(
-			emoji.Sprintf(similarity),
+			emoji.Sprint(similarity),
 		).Bold())
 	} else if similarity > "0.80" {
 		return fmt.Sprintf("😞 "+"%s", au.Yellow(
-			emoji.Sprintf(similarity),
+			emoji.Sprint(similarity),
 		).Bold())
 	} else {
 		return fmt.Sprintf("😡 "+"%s", au.Red(
-			emoji.Sprintf(similarity),
+			emoji.Sprint(similarity),
 		).Bold())
 	}
 }
