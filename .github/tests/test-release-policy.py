@@ -20,6 +20,8 @@ class ReleasePolicy(unittest.TestCase):
         self.assertEqual(workflow.count("kind: changelog"), 2)
         self.assertLess(workflow.index("preflight: 'true'"), workflow.index("semantic-release --extends"))
         self.assertLess(workflow.index("semantic-release --extends"), workflow.index("Queue changelog"))
+        self.assertIn("cp .github/config/.releaserc.json .github/config/release/", workflow)
+        self.assertIn("semantic-release --extends ./.github/config/release/.releaserc.json", workflow)
         self.assertIn("npm ci --prefix .github/config/release --ignore-scripts", workflow)
         tools = Path(".github/config/release")
         deps = json.loads((tools / "package.json").read_text())["dependencies"]

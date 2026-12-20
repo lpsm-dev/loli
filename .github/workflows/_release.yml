@@ -47,8 +47,9 @@ jobs:
       - name: Install release tools
         run: |
           npm ci --prefix .github/config/release --ignore-scripts
+          cp .github/config/.releaserc.json .github/config/release/
       - name: Publish tags and generate the changelog locally
-        run: .github/config/release/node_modules/.bin/semantic-release --extends ./.github/config/.releaserc.json
+        run: .github/config/release/node_modules/.bin/semantic-release --extends ./.github/config/release/.releaserc.json
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
       - name: Queue changelog for review
