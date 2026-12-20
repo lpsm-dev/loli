@@ -21,39 +21,35 @@ Este projeto é um **CLI** que busca animes a partir de imagens ou links. Ele ut
 
 # Como Instalar?
 
-with `go`:
+Use Git e Go 1.25 ou mais recente. Compile o CLI a partir deste repositório para usar a versão do código que você acabou de baixar.
 
-```bash
-go install github.com/ci-monk/loli/cmd/loli
-
-# if you cannot install directly, try following command,
-# then input install command again
-go get -x -u github.com/ci-monk/loli/cmd/loli
+```sh
+git clone https://github.com/lpsm-dev/loli.git
+cd loli
+go build -o loli ./cmd/loli
+./loli search --help
 ```
 
-with `brew`:
+A ajuda lista as buscas por arquivo e por link sem consultar o trace.moe. Para instalar o executável no diretório de binários do Go, execute `go install ./cmd/loli` e inclua esse diretório no `PATH`.
 
-```bash
-brew tap ci-monk/tools
-brew install loli
-```
-
-or use a binary from [releases](https://github.com/ci-monk/loli/releases/latest).
+Consulte o [guia de contribuição](CONTRIBUTING.md) para rodar os testes e preparar um pull request.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 # Usage
 
+Search sends the image or URL to trace.moe. Use a public sample you have permission to share. Replace the example path or URL with your own. Matches depend on the scene and the service quota.
+
 ## Get anime with a file
 
 ```bash
-loli search file anime.jpg
+./loli search file anime.jpg
 ```
 
 ## Get anime with a link
 
 ```bash
-loli search link https://anime.com/image.png
+./loli search link https://example.org/scene.png
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -98,6 +94,12 @@ Example trace.moe response:
 https://user-images.githubusercontent.com/58797390/192595643-a27003a5-d0ba-4abf-b8bb-19f449398190.mov
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+# Desenvolvimento
+
+Instale Task, Lefthook, Gitleaks, Go e actionlint. Execute `task hooks` uma vez por clone. Antes do commit, `task staged` verifica espaços em branco e segredos nas alterações preparadas. Antes do push, `task check` executa as verificações do projeto.
+
+Instale também Python 3, yamllint e o CLI do Commitizen (`uv tool install commitizen==4.2.1`). Ao migrar, guarde uma cópia dos hooks personalizados e desative o antigo `commit-msg` antes de executar `task hooks`. O Lefthook valida arquivos JSON e YAML preparados para o commit, a mensagem do commit e as mensagens à frente de `origin/main` antes do push. Atualize a referência com `git fetch origin main`.
 
 # Referências
 

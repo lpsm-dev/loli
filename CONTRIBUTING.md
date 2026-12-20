@@ -63,110 +63,29 @@ Obrigado por considerar contribuir com este projeto! Seguir nossas diretrizes fa
 
 # Setup
 
-Para você começar a contribuir, é essencial configurar seu ambiente de trabalho local:
+Use a versão de Go indicada em [go.mod](go.mod), Git, Task e actionlint. Na raiz do clone, execute os comandos abaixo.
 
-- **Instalar ferramentas**: Certifique-se de ter instalado todas as ferramentas de linha de comando que o projeto requer.
-- **Configurar variáveis de ambiente**: Ajuste as variáveis de ambiente para garantir que seu sistema esteja preparado para rodar o projeto.
-- **Executar scripts de automação**: Rode os scripts fornecidos para configurar dependências, inicializar bancos de dados e outras tarefas automatizadas.
+```sh
+go mod download
+go test ./...
+task check
+```
 
-> [!NOTE]
-> Lembre-se: cada projeto tem seu próprio contexto e necessidades!
-
-Pensando nisso, elaboramos as etapas abaixo para te guiar.
+Execute `go run ./cmd/loli search --help`. A saída lista os comandos `file` e `link` sem enviar imagens. Em testes de busca, use respostas sintéticas e não grave URLs assinadas ou arquivos pessoais no repositório.
 
 ## DevBox
 
-O **DevBox** é uma ferramenta CLI que cria ambientes de desenvolvimento isolados e reproduzíveis, sem precisar usar containers Docker ou a linguagem Nix de forma nativa.
-
-> [!NOTE]
-> Use essa opção se você não quiser instalar muitas ferramentas CLI diretamente em seu ambiente de trabalho.
-
-Siga essas etapas para configurar seu ambiente:
-
-- Instale o [devbox](https://www.jetify.com/devbox/docs/installing_devbox/):
-
-```bash
-curl -fsSL https://get.jetpack.io/devbox | bash
-```
-
-- Inicialize seu projeto:
-
-```bash
-devbox init
-```
-
-- Adicione os pacotes que deseja (vai mudar de projeto para projeto). Ex:
-
-```json
-{
-  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.10.7/.schema/devbox.schema.json",
-  "packages": ["awscli2@latest", "kubectl@1.29.3", "kubernetes-helm@3.14.3"],
-  "shell": {
-    "init_hook": ["echo 'Welcome to devbox!' > /dev/null"],
-    "scripts": {
-      "test": ["echo \"Error: no test specified\" && exit 1"]
-    }
-  }
-}
-```
-
-- Execute o seguinte comando para inicializar o shell temporário:
-
-```bash
-devbox shell
-```
-
-Com isso, podemos garantir que todos no projeto tenham as mesmas ferramentas nas mesmas versões, necessárias para o processo de desenvolvimento.
-
-> [!NOTE]
-> Se você precisar de mais detalhes sobre essa configuração, verifique o arquivo [devbox.json](devbox.json) do seu projeto. Caso não exista, crie ele seguindo o passo a passo descrito acima.
+Se preferir um ambiente isolado, revise [devbox.json](devbox.json) e execute `devbox shell` na raiz. Use `task --list` para conferir as tarefas disponíveis.
 
 ## Direnv
 
-Para você automatizar certas ações em seu terminal sempre que você for trabalhar nesse projeto, configure o **Direnv**. Essa ferramenta vai ajustar o seu shell conforme o seu diretório atual. Assim, sempre que você entrar na pasta do projeto, o **Direnv** fará algo, como: carregará as variáveis definidas no `.env` ou disparar o shell do **DevBox**.
-
-Siga essas etapas para configurar seu ambiente:
-
-- Acesse a documentação do [direnv](https://direnv.net/docs/installation.html) e siga as instruções para instalá-lo.
-
-- Após a instalação, crie um arquivo `.env` na raiz do seu projeto para armazenar as variáveis de ambiente utilizadas.
-
-- Crie o arquivo `.envrc` com o seguinte conteúdo:
-
-```bash
-# Dotenv Support
-[[ ! -f .env ]] || dotenv .env
-
-# Devbox Support
-has devbox && eval "$(devbox generate direnv --print-envrc)" && exit 0
-```
-
-- A primeira vez que você criar ou modificar um arquivo `.envrc`, você precisará autorizá-lo com o comando:
-
-```bash
-direnv allow
-```
-
-Seguindo essas etapas, quando você navegar para a pasta do seu projeto, as variáveis de ambiente serão carregadas automaticamente e o **DevBox** será inicializado.
-
-> [!NOTE]
-> Se você precisar de mais detalhes sobre esse configuração, verifique o arquivo [.envrc](.envrc) do seu projeto.
+O uso do direnv é opcional. Revise [.envrc](.envrc) antes de executar `direnv allow`. Os testes locais dispensam credenciais.
 
 ## Task
 
-A ferramenta **task** oferece uma maneira conveniente de definir e gerenciar tarefas específicas do projeto, facilitando a automatização de scripts comuns e simplificando os fluxos de trabalho de desenvolvimento.
+O [Taskfile](Taskfile.yaml) verifica espaços em branco, valida o workflow de CI, compila o projeto e roda a suíte de testes.
 
-> [!NOTE]
-> É semelhante à ferramenta `make`, que é utilizada principalmente para automatizar tarefas.
-
-Siga essas etapas para configurar seu ambiente:
-
-- Certifique-se de que você instalou o comando `task` seguindo as etapas de configuração do **DevBox**.
-  - Caso não tenha seguido, acesse a documentação do [task](https://taskfile.dev/installation/) e siga as instruções para instalá-lo.
-- Execute o comando `task` no diretório raiz do projeto para ver todos os comandos disponíveis.
-
-> [!NOTE]
-> Se você precisar de mais detalhes sobre cada tarefa definida, verifique o arquivo [Taskfile.yaml](Taskfile.yaml) do seu projeto. Caso não exista, crie ele seguindo o passo a passo descrito acima.
+Uma execução bem-sucedida de `task check` termina com código zero. No pull request, inclua os comandos executados e um exemplo do comportamento antes e depois da alteração.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

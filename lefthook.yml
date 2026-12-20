@@ -1,0 +1,30 @@
+---
+pre-commit:
+  jobs:
+    - name: staged-checks
+      run: task staged
+    - name: yaml
+      glob: "*.{yaml,yml}"
+      run: yamllint --strict -c .github/config/.yamllint.yaml -- {staged_files}
+    - name: json
+      glob: "*.json"
+      run: |
+        for file in {staged_files}; do
+          python3 -I -m json.tool "$file" >/dev/null || exit 1
+        done
+
+commit-msg:
+  jobs:
+    - script: conventional-commit.sh
+      runner: sh
+
+pre-push:
+  jobs:
+    - name: project-checks
+      run: task check
+    - name: branch-messages
+      run: |
+        count=$(git rev-list --count origin/main..HEAD) || exit 1
+        if [ "$count" != 0 ]; then
+          cz check --rev-range origin/main..HEAD
+        fi
