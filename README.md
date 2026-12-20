@@ -21,39 +21,35 @@ Este projeto é um **CLI** que busca animes a partir de imagens ou links. Ele ut
 
 # Como Instalar?
 
-with `go`:
+Use Git e Go 1.25 ou mais recente. Compile o CLI a partir deste repositório para usar a versão do código que você acabou de baixar.
 
-```bash
-go install github.com/ci-monk/loli/cmd/loli
-
-# if you cannot install directly, try following command,
-# then input install command again
-go get -x -u github.com/ci-monk/loli/cmd/loli
+```sh
+git clone https://github.com/lpsm-dev/loli.git
+cd loli
+go build -o loli ./cmd/loli
+./loli search --help
 ```
 
-with `brew`:
+A ajuda lista as buscas por arquivo e por link sem consultar o trace.moe. Para instalar o executável no diretório de binários do Go, execute `go install ./cmd/loli` e inclua esse diretório no `PATH`.
 
-```bash
-brew tap ci-monk/tools
-brew install loli
-```
-
-or use a binary from [releases](https://github.com/ci-monk/loli/releases/latest).
+Consulte o [guia de contribuição](CONTRIBUTING.md) para rodar os testes e preparar um pull request.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 # Usage
 
+Search sends the image or URL to trace.moe. Use a public sample you have permission to share. Replace the example path or URL with your own. Matches depend on the scene and the service quota.
+
 ## Get anime with a file
 
 ```bash
-loli search file anime.jpg
+./loli search file anime.jpg
 ```
 
 ## Get anime with a link
 
 ```bash
-loli search link https://anime.com/image.png
+./loli search link https://example.org/scene.png
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
