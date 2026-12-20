@@ -46,15 +46,9 @@ jobs:
           package-manager-cache: false
       - name: Install release tools
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts \
-            semantic-release@25.0.9 \
-            @semantic-release/changelog@6.0.3 \
-            @semantic-release/commit-analyzer@13 \
-            @semantic-release/release-notes-generator@14 \
-            conventional-changelog-conventionalcommits@8 \
-            @semantic-release/github@12.0.10
+          npm ci --prefix .github/config/release --ignore-scripts
       - name: Publish tags and generate the changelog locally
-        run: npx --no-install semantic-release --extends ./.github/config/.releaserc.json
+        run: .github/config/release/node_modules/.bin/semantic-release --extends ./.github/config/.releaserc.json
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
       - name: Queue changelog for review

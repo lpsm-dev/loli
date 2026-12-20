@@ -20,6 +20,13 @@ class ReleasePolicy(unittest.TestCase):
         self.assertEqual(workflow.count("kind: changelog"), 2)
         self.assertLess(workflow.index("preflight: 'true'"), workflow.index("semantic-release --extends"))
         self.assertLess(workflow.index("semantic-release --extends"), workflow.index("Queue changelog"))
+        self.assertIn("npm ci --prefix .github/config/release --ignore-scripts", workflow)
+        tools = Path(".github/config/release")
+        deps = json.loads((tools / "package.json").read_text())["dependencies"]
+        lock = json.loads((tools / "package-lock.json").read_text())["packages"]
+        self.assertEqual(lock[""]["dependencies"], deps)
+        self.assertTrue(all(p.get("integrity", "").startswith("sha512-")
+                            for key, p in lock.items() if key))
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)
         self.assertIn("permissions: {}", workflow)
