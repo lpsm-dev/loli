@@ -9,35 +9,50 @@ on:
         default: main
         required: true
 
+permissions: {}
+
+concurrency:
+  group: manual-release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
+    if: github.ref == 'refs/heads/main' && inputs.git-ref == 'main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-        persist-credentials: false
-      if: github.event.inputs.git-ref == 'main'
-
-    - name: Setup node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 'lts/*'
-      if: github.event.inputs.git-ref == 'main'
-
-    - name: Copy rules
-      run: |
-        cp .github/config/.releaserc.json .
-
-    - name: Install dependencies
-      run: npm install
-      if: github.event.inputs.git-ref == 'main'
-
-    - name: Release
-      run: npx semantic-release
-      env:
-        CI: true
-        GH_TOKEN: ${{ secrets.GH_TOKEN }}
-      if: github.event.inputs.git-ref == 'main'
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the previous changelog review to be complete
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@9a0e3ef5b06e3decd545d88418bf8dff51e56623
+        with:
+          kind: changelog
+          preflight: 'true'
+      - name: Require the configured release credential
+        env:
+          RELEASE_AUTH: ${{ secrets.GH_TOKEN }}
+        run: test -n "$RELEASE_AUTH" || { echo "Missing release credential. Check the configured release secret."; exit 1; }
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
+        with:
+          node-version: 'lts/*'
+          package-manager-cache: false
+      - name: Install release tools
+        run: |
+          npm ci --prefix .github/config/release --ignore-scripts
+          cp .github/config/.releaserc.json .github/config/release/
+      - name: Publish tags and generate the changelog locally
+        run: .github/config/release/node_modules/.bin/semantic-release --extends ./.github/config/release/.releaserc.json
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+      - name: Queue changelog for review
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@9a0e3ef5b06e3decd545d88418bf8dff51e56623
+        with:
+          kind: changelog
