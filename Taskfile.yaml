@@ -12,6 +12,7 @@ vars:
 
 tasks:
   hooks:
+    aliases: [setup]
     desc: Install Lefthook in this checkout
     cmds:
       - lefthook install
@@ -19,6 +20,7 @@ tasks:
   staged:
     desc: Check staged whitespace and scan staged changes for secrets
     cmds:
+      - python3 -I .lefthook/check-commits.py staged
       - git diff --cached --check
       - gitleaks git --pre-commit --staged --redact --no-banner .
 
@@ -51,6 +53,7 @@ tasks:
   check:
     desc: Run pull request checks locally
     cmds:
+      - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
       - git diff --check
       - git diff --cached --check
@@ -58,3 +61,9 @@ tasks:
       - actionlint .github/workflows/_task-check.yaml
       - go build ./...
       - go test ./...
+
+  gate:changed:
+    desc: Check the diff from a base and run the full local check (use -- --base REF to override origin/main)
+    cmds:
+      - python3 -I .lefthook/check-commits.py diff{{range .CLI_ARGS_LIST}} {{shellQuote .}}{{end}}
+      - task: check
