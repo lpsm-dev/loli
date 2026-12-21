@@ -65,7 +65,7 @@ tasks:
       - git diff --check
       - git diff --cached --check
       - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi
-      - actionlint .github/workflows/_task-check.yaml
+      - actionlint .github/workflows/_task-check.yaml .github/workflows/_goreleaser.yml .github/workflows/_quality.yml
       - go build ./...
       - go test ./...
 
