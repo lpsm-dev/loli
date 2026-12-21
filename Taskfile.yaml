@@ -53,6 +53,13 @@ tasks:
   check:
     desc: Run pull request checks locally
     cmds:
+      - |
+        files=$(gofmt -l .) || exit 1
+        if [ -n "$files" ]; then
+          printf 'Run gofmt -w on these files and retry task check:\n%s\n' "$files" >&2
+          exit 1
+        fi
+      - go vet ./...
       - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
       - git diff --check

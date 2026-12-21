@@ -83,7 +83,7 @@ O uso do direnv é opcional. Revise [.envrc](.envrc) antes de executar `direnv a
 
 ## Task
 
-O [Taskfile](Taskfile.yaml) verifica espaços em branco, valida o workflow de CI, compila o projeto e roda a suíte de testes.
+O [Taskfile](Taskfile.yaml) verifica espaços em branco, valida o workflow de CI e roda `gofmt`, `go vet`, build e testes. Se a formatação falhar, revise os arquivos listados e rode `gofmt -w` neles.
 
 Uma execução bem-sucedida de `task check` termina com código zero. No pull request, inclua os comandos executados e um exemplo do comportamento antes e depois da alteração.
 
