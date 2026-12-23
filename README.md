@@ -9,19 +9,19 @@
 
 Hello Humans 👽! Loli is a pretty CLI that search animes passing images or links
 
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](https://www.conventionalcommits.org/en/v1.0.0/) [![Semantic Release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://semantic-release.gitbook.io/semantic-release/usage/configuration) [![Built with Devbox](https://jetpack.io/img/devbox/shield_galaxy.svg)](https://jetpack.io/devbox/docs/contributor-quickstart/)
+[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](https://www.conventionalcommits.org/en/v1.0.0/) [![Semantic Release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://semantic-release.gitbook.io/semantic-release/usage/configuration)
 
 </div>
 
-# Visão Geral
+# Overview
 
-Este projeto é um **CLI** que busca animes a partir de imagens ou links. Ele utiliza a API do [trace.moe](https://soruly.github.io/trace.moe-api/#/) para realizar a busca.
+This project is a **CLI** that searches anime from images or links. It uses the [trace.moe](https://soruly.github.io/trace.moe-api/#/) API.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-# Como Instalar?
+# Install
 
-Use Git e Go 1.25 ou mais recente. Compile o CLI a partir deste repositório para usar a versão do código que você acabou de baixar.
+Use Git and Go 1.25 or newer. Build the CLI from this repository to run the code you just downloaded.
 
 ```sh
 git clone https://github.com/lpsm-dev/loli.git
@@ -30,9 +30,9 @@ go build -o loli ./cmd/loli
 ./loli search --help
 ```
 
-A ajuda lista as buscas por arquivo e por link sem consultar o trace.moe. Para instalar o executável no diretório de binários do Go, execute `go install ./cmd/loli` e inclua esse diretório no `PATH`.
+The help lists file and link searches without calling trace.moe. To install the executable in the Go binary directory, run `go install ./cmd/loli` and add that directory to `PATH`.
 
-Consulte o [guia de contribuição](CONTRIBUTING.md) para rodar os testes e preparar um pull request.
+See the [contribution guide](CONTRIBUTING.md) to run the tests and prepare a pull request.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -95,15 +95,15 @@ https://user-images.githubusercontent.com/58797390/192595643-a27003a5-d0ba-4abf-
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-# Desenvolvimento
+# Development
 
-Instale Task, Lefthook, Gitleaks, Go e actionlint. Execute `task hooks` uma vez por clone. Antes do commit, `task staged` verifica espaços em branco e segredos nas alterações preparadas. Antes do push, `task check` executa as verificações do projeto.
+Install Task, Lefthook, Gitleaks, Go and actionlint. Run `task hooks` once per clone. Before the commit, `task staged` checks whitespace and secrets in the staged changes. Before the push, `task check` runs the project checks.
 
-Instale também Python 3 e yamllint. Ao migrar, guarde uma cópia dos hooks personalizados e desative o antigo `commit-msg` antes de executar `task hooks`. O Lefthook valida arquivos JSON e YAML preparados para o commit, a mensagem do commit e as mensagens à frente de `origin/main` antes do push. Atualize a referência com `git fetch origin main`.
+Also install Python 3 and yamllint. When migrating, keep a copy of custom hooks and disable the old `commit-msg` before running `task hooks`. Lefthook validates staged JSON and YAML files, the commit message, and the messages ahead of `origin/main` before the push. Update that reference with `git fetch origin main`.
 
-# Referências
+# References
 
-Links relevantes para essa documentação:
+Relevant links for this documentation:
 
 - https://soruly.github.io/trace.moe-api/#/
 - https://img.olhardigital.com.br/wp-content/uploads/2021/07/Naruto-Classico-e-Naruto-Shippuden-fillers.jpg
@@ -111,15 +111,15 @@ Links relevantes para essa documentação:
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-# Versionamento
+# Versioning
 
-Para verificar o histórico de mudanças, acesse o arquivo [**CHANGELOG.md**](CHANGELOG.md).
+See [**CHANGELOG.md**](CHANGELOG.md) for the change history.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 # Troubleshooting
 
-Se você tiver algum problema ou queria contribuir, abra uma [issue](https://github.com/lpsm-dev/loli/issues/new/choose) nesse projeto.
+If you hit a problem or want to contribute, open an [issue](https://github.com/lpsm-dev/loli/issues/new/choose).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -127,14 +127,14 @@ Se você tiver algum problema ou queria contribuir, abra uma [issue](https://git
 
 <div align="center">
 
-Dê uma ⭐️ para este projeto se ele te ajudou!
+Star this project if it helped you.
 
 <img alt="gif-footer" src="https://github.com/lpsm-dev/lpsm-dev/blob/0062b174ec9877e6dfc78817f314b4a0690f63ff/.github/assets/yoda.gif" width="225"/>
 
 <br>
 <br>
 
-Feito com 💜 pelo **Time de DevOps** :wave: inspirado no [readme-md-generator](https://github.com/kefranabg/readme-md-generator)
+Inspired by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)
 
 </div>
 
