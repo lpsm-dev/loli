@@ -26,8 +26,6 @@ Obrigado por considerar contribuir com este projeto! Seguir nossas diretrizes fa
   - [Geral](#geral)
   - [Comunicação](#comunica%C3%A7%C3%A3o)
 - [Setup](#setup)
-  - [DevBox](#devbox)
-  - [Direnv](#direnv)
   - [Task](#task)
 - [Commit Messages](#commit-messages)
   - [Type](#type)
@@ -73,17 +71,9 @@ task check
 
 Execute `go run ./cmd/loli search --help`. A saída lista os comandos `file` e `link` sem enviar imagens. Em testes de busca, use respostas sintéticas e não grave URLs assinadas ou arquivos pessoais no repositório.
 
-## DevBox
-
-Se preferir um ambiente isolado, revise [devbox.json](devbox.json) e execute `devbox shell` na raiz. Use `task --list` para conferir as tarefas disponíveis.
-
-## Direnv
-
-O uso do direnv é opcional. Revise [.envrc](.envrc) antes de executar `direnv allow`. Os testes locais dispensam credenciais.
-
 ## Task
 
-O [Taskfile](Taskfile.yaml) verifica espaços em branco, valida o workflow de CI e roda `gofmt`, `go vet`, build e testes. Se a formatação falhar, revise os arquivos listados e rode `gofmt -w` neles.
+Use `task --list` para conferir as tarefas disponíveis. Os testes locais dispensam credenciais. O [Taskfile](Taskfile.yaml) verifica espaços em branco, valida o workflow de CI e roda `gofmt`, `go vet`, build e testes. Se a formatação falhar, revise os arquivos listados e rode `gofmt -w` neles.
 
 Uma execução bem-sucedida de `task check` termina com código zero. No pull request, inclua os comandos executados e um exemplo do comportamento antes e depois da alteração.
 
