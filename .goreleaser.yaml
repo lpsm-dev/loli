@@ -26,13 +26,13 @@ builds:
       - -trimpath
     ldflags:
       - -s -w
-      - -X "github.com/ci-monk/loli/internal/version.builtDate={{.CommitDate}}"
-      - -X "github.com/ci-monk/loli/internal/version.builtBy=goreleaser"
-      - -X "github.com/ci-monk/loli/internal/version.cliVersion={{.Env.CLIENT_VERSION}}"
-      - -X "github.com/ci-monk/loli/internal/version.commit={{.Commit}}"
-      - -X "github.com/ci-monk/loli/internal/version.commitShort={{.ShortCommit}}"
-      - -X "github.com/ci-monk/loli/internal/version.commitBranch={{.Env.GIT_BRANCH}}"
-      - -X "github.com/ci-monk/loli/internal/version.goVersion={{.Env.GO_VERSION}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.builtDate={{.CommitDate}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.builtBy=goreleaser"
+      - -X "github.com/lpsm-dev/loli/internal/version.cliVersion={{.Env.CLIENT_VERSION}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.commit={{.Commit}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.commitShort={{.ShortCommit}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.commitBranch={{.Env.GIT_BRANCH}}"
+      - -X "github.com/lpsm-dev/loli/internal/version.goVersion={{.Env.GO_VERSION}}"
 archives:
   - name_template: "{{.ProjectName}}_v{{.Version}}_{{.Os}}-{{.Arch}}"
     replacements:
@@ -56,21 +56,21 @@ changelog:
 brews:
   - name: loli
     tap:
-      owner: ci-monk
+      owner: lpsm-dev
       branch: main
       name: homebrew-tools
     folder: formula
     commit_author:
-      name: ci-monk
-      email: ci-monk@protonmail.com
+      name: lpsm-dev
+      email: lpsm-dev@protonmail.com
     commit_msg_template: "feat: brew formula update for {{ .ProjectName }} version {{ .Tag }}"
-    homepage: "https://github.com/ci-monk/loli"
+    homepage: "https://github.com/lpsm-dev/loli"
     description: "Install Loli CLI with brew and find animes passing images"
     license: "MIT"
     install: |
       bin.install "loli"
 release:
   github:
-    owner: ci-monk
+    owner: lpsm-dev
     name: loli
   name_template: "v{{.Version}}"

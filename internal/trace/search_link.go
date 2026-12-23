@@ -12,12 +12,12 @@ import (
 	"time"
 
 	"github.com/briandowns/spinner"
-	"github.com/ci-monk/loli/internal/consts"
-	log "github.com/ci-monk/loli/internal/log"
-	"github.com/ci-monk/loli/internal/types"
-	"github.com/ci-monk/loli/internal/utils"
 	"github.com/fatih/color"
 	"github.com/jedib0t/go-pretty/table"
+	"github.com/lpsm-dev/loli/internal/consts"
+	log "github.com/lpsm-dev/loli/internal/log"
+	"github.com/lpsm-dev/loli/internal/types"
+	"github.com/lpsm-dev/loli/internal/utils"
 	"github.com/muesli/termenv"
 )
 

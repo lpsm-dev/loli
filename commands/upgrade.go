@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/ci-monk/loli/internal/cli"
-	"github.com/ci-monk/loli/internal/version"
 	"github.com/cli/safeexec"
 	"github.com/kardianos/osext"
+	"github.com/lpsm-dev/loli/internal/cli"
+	"github.com/lpsm-dev/loli/internal/version"
 	"github.com/spf13/cobra"
 )
 

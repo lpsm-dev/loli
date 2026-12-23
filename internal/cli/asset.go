@@ -6,8 +6,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/ci-monk/loli/internal/consts"
-	"github.com/ci-monk/loli/internal/log"
+	"github.com/lpsm-dev/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/log"
 )
 
 func (a *Asset) download() (*bytes.Reader, error) {

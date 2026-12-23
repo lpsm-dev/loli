@@ -1,7 +1,7 @@
 package commands
 
 import (
-	"github.com/ci-monk/loli/internal/trace"
+	"github.com/lpsm-dev/loli/internal/trace"
 	"github.com/spf13/cobra"
 )
 
