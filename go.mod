@@ -1,4 +1,4 @@
-module github.com/ci-monk/loli
+module github.com/lpsm-dev/loli
 
 go 1.25.0
 

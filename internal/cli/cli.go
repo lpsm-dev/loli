@@ -14,10 +14,10 @@ import (
 	"strings"
 
 	"github.com/blang/semver"
-	"github.com/ci-monk/loli/internal/api"
-	"github.com/ci-monk/loli/internal/consts"
-	"github.com/ci-monk/loli/internal/log"
 	update "github.com/inconshreveable/go-update"
+	"github.com/lpsm-dev/loli/internal/api"
+	"github.com/lpsm-dev/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/log"
 )
 
 var (

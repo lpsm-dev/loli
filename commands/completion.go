@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ci-monk/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/consts"
 	"github.com/spf13/cobra"
 )
 

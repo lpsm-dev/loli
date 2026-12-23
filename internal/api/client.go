@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/ci-monk/loli/internal/consts"
-	"github.com/ci-monk/loli/internal/debug"
+	"github.com/lpsm-dev/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/debug"
 )
 
 var (

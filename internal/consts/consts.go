@@ -14,11 +14,11 @@ const (
 	TraceMoeUsage = "https://api.trace.moe/me"
 
 	// ReleaseURL default release URL.
-	ReleaseURL = "https://api.github.com/repos/lpmatos/loli/releases"
+	ReleaseURL = "https://api.github.com/repos/lpsm-dev/loli/releases"
 
 	// UserAgent variable - lets the API know where the call is being made from.
 	// For more information: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Headers/User-Agent
-	UserAgent = "github.com/lpmatos/loli"
+	UserAgent = "github.com/lpsm-dev/loli"
 
 	// BinaryName is the name of the app.
 	BinaryName = "loli"
@@ -35,7 +35,7 @@ const (
 const Welcome = `
 Hello there, fellow coders 🤖!
 
-If you want access this repository, copy this [link](https://github.com/lpmatos/loli). 👋
+If you want access this repository, copy this [link](https://github.com/lpsm-dev/loli). 👋
 `
 
 // CompletionHelpMessage - return the long description of completion command.

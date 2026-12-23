@@ -1,10 +1,10 @@
 package commands
 
 import (
-	"github.com/ci-monk/loli/internal/consts"
-	"github.com/ci-monk/loli/internal/debug"
-	log "github.com/ci-monk/loli/internal/log"
-	"github.com/ci-monk/loli/internal/utils"
+	"github.com/lpsm-dev/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/debug"
+	log "github.com/lpsm-dev/loli/internal/log"
+	"github.com/lpsm-dev/loli/internal/utils"
 	"github.com/spf13/cobra"
 )
 

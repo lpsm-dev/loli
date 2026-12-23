@@ -1,7 +1,7 @@
 package log
 
 import (
-	"github.com/ci-monk/loli/internal/consts"
+	"github.com/lpsm-dev/loli/internal/consts"
 	"github.com/sirupsen/logrus"
 )
 

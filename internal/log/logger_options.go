@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/ci-monk/loli/internal/utils"
+	"github.com/lpsm-dev/loli/internal/utils"
 	"github.com/sirupsen/logrus"
 )
 

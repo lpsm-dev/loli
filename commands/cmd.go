@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ci-monk/loli/internal/utils"
+	"github.com/lpsm-dev/loli/internal/utils"
 )
 
 // Execute adds all child commands to the root command and sets flags appropriately.

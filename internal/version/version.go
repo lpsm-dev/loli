@@ -3,8 +3,8 @@ package version
 import (
 	"os"
 
-	"github.com/ci-monk/loli/internal/consts"
 	"github.com/jedib0t/go-pretty/table"
+	"github.com/lpsm-dev/loli/internal/consts"
 	"github.com/pterm/pterm"
 )
 

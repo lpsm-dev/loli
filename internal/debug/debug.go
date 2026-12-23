@@ -8,7 +8,7 @@ import (
 	"net/http/httputil"
 	"os"
 
-	log "github.com/ci-monk/loli/internal/log"
+	log "github.com/lpsm-dev/loli/internal/log"
 )
 
 var (
