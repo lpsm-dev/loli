@@ -7,14 +7,13 @@ Loli searches anime from an image file or a public image URL. It uses the [trace
 
 <!-- START_TABLE_OF_CONTENTS -->
 
-1\. [Loli CLI](#loli-cli)<br>
-&nbsp;&nbsp;&nbsp;1\.1. [1. Install](#1-install)<br>
-&nbsp;&nbsp;&nbsp;1\.2. [2. Search](#2-search)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1\.2.1. [2.1. Search with a file](#21-search-with-a-file)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1\.2.2. [2.2. Search with a link](#22-search-with-a-link)<br>
-&nbsp;&nbsp;&nbsp;1\.3. [3. Example response](#3-example-response)<br>
-&nbsp;&nbsp;&nbsp;1\.4. [4. Develop](#4-develop)<br>
-&nbsp;&nbsp;&nbsp;1\.5. [5. Documents](#5-documents)<br>
+[1. Install](#1-install)<br>
+[2. Search](#2-search)<br>
+&nbsp;&nbsp;&nbsp;[2.1. Search with a file](#21-search-with-a-file)<br>
+&nbsp;&nbsp;&nbsp;[2.2. Search with a link](#22-search-with-a-link)<br>
+[3. Example response](#3-example-response)<br>
+[4. Develop](#4-develop)<br>
+[5. Documents](#5-documents)<br>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
