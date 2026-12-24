@@ -5,6 +5,8 @@
 
 Loli searches anime from an image file or a public image URL. It uses the [trace.moe](https://soruly.github.io/trace.moe-api/#/) API.
 
+[CI](https://github.com/lpsm-dev/loli/actions/workflows/_task-check.yaml)
+
 <!-- START_TABLE_OF_CONTENTS -->
 
 [1. Install](#1-install)<br>
@@ -14,8 +16,6 @@ Loli searches anime from an image file or a public image URL. It uses the [trace
 [3. Example response](#3-example-response)<br>
 [4. Develop](#4-develop)<br>
 [5. Documents](#5-documents)<br>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- END_TABLE_OF_CONTENTS -->
 
