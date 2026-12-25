@@ -21,9 +21,30 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Install verified Hadolint
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d "$RUNNER_TEMP/hadolint.XXXXXX")
+          cd "$tools"
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 \
+            https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64 \
+            -o hadolint
+          echo "56de6d5e5ec427e17b74fa48d51271c7fc0d61244bf5c90e828aab8362d55010  hadolint" | sha256sum --check -
+          chmod 755 hadolint
+          echo "$tools" >> "$GITHUB_PATH"
+
       - name: Commit Lint
-        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed  # v6
         continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^0+$ ]] || [[ -z "$BEFORE" ]]; then
+            python3 -I .lefthook/check-commits.py commits --base HEAD
+          else
+            python3 -I .lefthook/check-commits.py commits --base "$BEFORE"
+          fi
 
       - name: Secret Detection
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3
@@ -34,7 +55,4 @@ jobs:
         continue-on-error: false
 
       - name: Hadolint
-        uses: hadolint/hadolint-action@54c9adbab1582c2ef04b2016b760714a4bfde3cf  # v3.1.0
-        with:
-          dockerfile: Dockerfile
-          config: ${{ github.workspace }}/.github/config/.hadolint.yaml
+        run: hadolint --config .github/config/.hadolint.yaml Dockerfile

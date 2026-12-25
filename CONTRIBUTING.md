@@ -22,7 +22,7 @@ Run `go run ./cmd/loli search --help`. The help lists the `file` and `link` sear
 
 ## Task
 
-Use `task --list` to see the available tasks. Local tests need no credentials. The [Taskfile](Taskfile.yaml) checks whitespace, validates the CI workflow and runs `gofmt`, `go vet`, build and tests. If formatting fails, review the listed files and run `gofmt -w` on them.
+Use `task --list` to see the available tasks. Local tests need no credentials. The [Taskfile](Taskfile.yaml) checks whitespace, validates the CI workflow and runs `gofmt`, `go vet`, build and tests. Independent checks run together. If formatting fails, review the listed files and run `gofmt -w` on them.
 
 A successful `task check` exits with status zero. In the pull request, include the commands you ran and an example of the behavior before and after the change.
 
