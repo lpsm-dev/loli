@@ -79,4 +79,4 @@ This project follows [SemVer](https://semver.org/):
 2. **Minor**: compatible features
 3. **Patch**: compatible bug fixes
 
-[Semantic Release](https://semantic-release.gitbook.io/semantic-release/) computes the next version from the commits since the last release. It runs when a pull request is merged to `main` or when a commit lands directly on `main`.
+[Semantic Release](https://semantic-release.gitbook.io/semantic-release/) computes the next version from the commits since the last release. A maintainer starts it by running the `SemanticRelease` workflow on `main`; a merge alone does not publish a release.
