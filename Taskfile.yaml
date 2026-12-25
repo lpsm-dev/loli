@@ -50,8 +50,8 @@ tasks:
     cmds:
       - yamllint --config-file={{.ROOT_DIR}}/.github/config/.yamllint.yaml .
 
-  check:
-    desc: Run pull request checks locally
+  check:fmt:
+    internal: true
     cmds:
       - |
         files=$(gofmt -l .) || exit 1
@@ -59,16 +59,41 @@ tasks:
           printf 'Run gofmt -w on these files and retry task check:\n%s\n' "$files" >&2
           exit 1
         fi
+
+  check:go:
+    internal: true
+    cmds:
       - go vet ./...
+      - go build ./...
+      - go test ./...
+
+  check:unit:
+    internal: true
+    cmds:
       - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
       - python3 -B .github/tests/test-owner-refs.py
+
+  check:whitespace:
+    internal: true
+    cmds:
       - git diff --check
       - git diff --cached --check
       - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi
+
+  check:workflows:
+    internal: true
+    cmds:
       - actionlint .github/workflows/_task-check.yaml .github/workflows/_goreleaser.yml .github/workflows/_quality.yml
-      - go build ./...
-      - go test ./...
+
+  check:
+    desc: Run pull request checks locally
+    deps:
+      - check:fmt
+      - check:go
+      - check:unit
+      - check:whitespace
+      - check:workflows
 
   gate:changed:
     desc: Check the diff from a base and run the full local check (use -- --base REF to override origin/main)
