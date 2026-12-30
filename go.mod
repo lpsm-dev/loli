@@ -16,7 +16,7 @@ require (
 	github.com/logrusorgru/aurora/v3 v3.0.0
 	github.com/muesli/termenv v0.16.0
 	github.com/pterm/pterm v0.12.80
-	github.com/sirupsen/logrus v1.9.3
+	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
 )
 
