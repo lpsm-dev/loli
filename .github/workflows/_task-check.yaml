@@ -10,7 +10,7 @@ jobs:
   check:
     permissions:
       contents: read
-    uses: lpsm-dev/lpsm-dev/.github/workflows/task-check.yaml@89ec7f06f58299f4ff7f8249abe6ce48c039f5e5
+    uses: lpsm-dev/lpsm-dev/.github/workflows/task-check.yaml@0a9693d4063cd4875eaa7f9fb329450ad9f43104
     with:
       profile: go
       validate-commits: true
